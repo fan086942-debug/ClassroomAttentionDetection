@@ -1,0 +1,207 @@
+{
+  "source_image": "0201.jpg",
+  "detections": [
+    {
+      "class_name": "head_up",
+      "confidence": 0.9122064709663391,
+      "box": [
+        2217,
+        1338,
+        2490,
+        1705
+      ]
+    },
+    {
+      "class_name": "head_up",
+      "confidence": 0.7565940618515015,
+      "box": [
+        3099,
+        1326,
+        3389,
+        1674
+      ]
+    },
+    {
+      "class_name": "turn_head",
+      "confidence": 0.6487073302268982,
+      "box": [
+        3354,
+        927,
+        3546,
+        1130
+      ]
+    },
+    {
+      "class_name": "head_up",
+      "confidence": 0.6390645503997803,
+      "box": [
+        2088,
+        1048,
+        2335,
+        1357
+      ]
+    },
+    {
+      "class_name": "head_up",
+      "confidence": 0.6230151653289795,
+      "box": [
+        967,
+        1400,
+        1290,
+        1767
+      ]
+    },
+    {
+      "class_name": "turn_head",
+      "confidence": 0.6113038063049316,
+      "box": [
+        931,
+        1042,
+        1195,
+        1364
+      ]
+    },
+    {
+      "class_name": "head_up",
+      "confidence": 0.5706841945648193,
+      "box": [
+        3617,
+        929,
+        3780,
+        1129
+      ]
+    },
+    {
+      "class_name": "turn_head",
+      "confidence": 0.5601100325584412,
+      "box": [
+        1814,
+        884,
+        2025,
+        1117
+      ]
+    },
+    {
+      "class_name": "head_up",
+      "confidence": 0.5412663817405701,
+      "box": [
+        2762,
+        1077,
+        3003,
+        1353
+      ]
+    },
+    {
+      "class_name": "head_up",
+      "confidence": 0.5013279914855957,
+      "box": [
+        2401,
+        1057,
+        2645,
+        1356
+      ]
+    },
+    {
+      "class_name": "head_up",
+      "confidence": 0.4901497960090637,
+      "box": [
+        2615,
+        1375,
+        2871,
+        1695
+      ]
+    },
+    {
+      "class_name": "head_up",
+      "confidence": 0.48893699049949646,
+      "box": [
+        3150,
+        806,
+        3336,
+        993
+      ]
+    },
+    {
+      "class_name": "head_down",
+      "confidence": 0.3455895185470581,
+      "box": [
+        2500,
+        880,
+        2709,
+        1129
+      ]
+    },
+    {
+      "class_name": "head_down",
+      "confidence": 0.34277260303497314,
+      "box": [
+        2350,
+        733,
+        2526,
+        961
+      ]
+    },
+    {
+      "class_name": "head_up",
+      "confidence": 0.33332592248916626,
+      "box": [
+        1719,
+        594,
+        1828,
+        787
+      ]
+    },
+    {
+      "class_name": "head_up",
+      "confidence": 0.3009317219257355,
+      "box": [
+        3111,
+        1075,
+        3363,
+        1344
+      ]
+    },
+    {
+      "class_name": "turn_head",
+      "confidence": 0.28261855244636536,
+      "box": [
+        1075,
+        819,
+        1297,
+        1096
+      ]
+    },
+    {
+      "class_name": "head_up",
+      "confidence": 0.276978999376297,
+      "box": [
+        1762,
+        717,
+        1898,
+        934
+      ]
+    },
+    {
+      "class_name": "head_up",
+      "confidence": 0.26108717918395996,
+      "box": [
+        3489,
+        1318,
+        3748,
+        1649
+      ]
+    }
+  ],
+  "stats": {
+    "total": 19,
+    "head_up": 13,
+    "head_down": 2,
+    "turn_head": 4,
+    "phone": 0,
+    "sleep": 0,
+    "writing": 0,
+    "raise_hand": 0,
+    "attention_rate": 68.42105263157895,
+    "risk_rate": 21.052631578947366
+  }
+}

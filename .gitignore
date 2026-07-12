@@ -1,0 +1,13 @@
+.venv/
+.ultralytics/
+Ultralytics/
+downloads/
+data/raw/
+data/dataset/
+runs/
+__pycache__/
+*.pyc
+*.log
+.tmp/
+docs/_qa/
+提交包/

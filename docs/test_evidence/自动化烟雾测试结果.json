@@ -1,0 +1,97 @@
+{
+  "generated_at": "2026-07-12T18:13:16+08:00",
+  "project_root": "E:\\创新综合实训\\课堂抬头率检测系统",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.13",
+  "confidence": 0.25,
+  "device": "0",
+  "checks": [
+    {
+      "name": "关键文件完整性",
+      "passed": true,
+      "detail": "模型、手机权重和默认样例均存在"
+    },
+    {
+      "name": "统计公式与手机独立计数",
+      "passed": true,
+      "detail": "总人数=5，抬头率=60.0%，异常比例=40.0%，手机不进入总人数"
+    },
+    {
+      "name": "训练数据统计",
+      "passed": true,
+      "detail": "train=329 张，val=37 张，目标框=7091 个"
+    },
+    {
+      "name": "默认样例真实推理基线",
+      "passed": true,
+      "detail": "总人数=19，抬头=13，低头=2，转头=4，手机=0，抬头率=68.4%，异常比例=21.1%"
+    },
+    {
+      "name": "跨类别 NMS 去重",
+      "passed": true,
+      "detail": "agnostic_nms=True 得到 19 框；False 得到 21 框"
+    },
+    {
+      "name": "手机检测分支可执行",
+      "passed": true,
+      "detail": "默认样例检测到 0 个手机目标；手机分支耗时 351.4 ms"
+    }
+  ],
+  "synthetic_stats": {
+    "total": 5,
+    "head_up": 3,
+    "head_down": 1,
+    "turn_head": 1,
+    "phone": 1,
+    "sleep": 0,
+    "writing": 0,
+    "raise_hand": 0,
+    "attention_rate": 60.0,
+    "risk_rate": 40.0
+  },
+  "dataset_stats": {
+    "image_counts": {
+      "train": 329,
+      "val": 37
+    },
+    "label_file_counts": {
+      "train": 329,
+      "val": 37
+    },
+    "class_counts": {
+      "head_up": 4480,
+      "head_down": 1600,
+      "turn_head": 1011
+    },
+    "total_boxes": 7091
+  },
+  "model_sha256": "0cb14603c091adee0d209eb7d99fcb09d71ee9fedae4f08b2b1eb4604208961d",
+  "phone_model_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+  "default_sample": {
+    "image": "E:\\创新综合实训\\课堂抬头率检测系统\\docs\\assets\\demo_original.jpg",
+    "image_size": [
+      3840,
+      2160
+    ],
+    "stats": {
+      "total": 19,
+      "head_up": 13,
+      "head_down": 2,
+      "turn_head": 4,
+      "phone": 0,
+      "sleep": 0,
+      "writing": 0,
+      "raise_hand": 0,
+      "attention_rate": 68.42105263157895,
+      "risk_rate": 21.052631578947366
+    },
+    "agnostic_nms_box_count": 19,
+    "class_aware_nms_box_count": 21,
+    "timing_ms": {
+      "classroom_agnostic_nms": 8744.1,
+      "classroom_class_aware_nms": 91.75,
+      "phone": 351.41
+    }
+  },
+  "all_passed": true
+}

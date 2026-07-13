@@ -1,71 +1,111 @@
-def calculate_attention_stats(detections):
-    counts = {
-        "head_up": 0,
-        "head_down": 0,
-        "turn_head": 0,
-        "phone": 0,
-        "sleep": 0,
-        "writing": 0,
-        "raise_hand": 0,
-    }
+"""Business metrics and user-facing analysis for classroom detections.
+
+The model observes posture in a frame.  It cannot infer a student's internal
+attention or learning outcome, so the metric names in this module deliberately
+describe only what can be observed.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Iterable, Mapping
+
+
+STATE_CLASSES = (
+    "head_up",
+    "head_down",
+    "turn_head",
+    "sleep",
+    "writing",
+    "raise_hand",
+)
+KNOWN_CLASSES = (*STATE_CLASSES, "phone")
+
+
+def _percentage(numerator: int, denominator: int) -> float:
+    return numerator / denominator * 100 if denominator else 0.0
+
+
+def calculate_attention_stats(detections: Iterable[Mapping]) -> dict:
+    """Count detections and calculate observable posture metrics.
+
+    Phones are reported independently because a phone box is not yet associated
+    with a particular student.  Adding phone boxes directly to posture alerts can
+    double-count one student, so ``posture_alert_rate`` only uses student-state
+    detections. ``risk_rate`` remains as a compatibility alias.
+    """
+
+    counts = {class_name: 0 for class_name in KNOWN_CLASSES}
+    confidences: list[float] = []
+    unknown = 0
 
     for item in detections:
         class_name = item.get("class_name")
         if class_name in counts:
             counts[class_name] += 1
+        else:
+            unknown += 1
+        confidence = item.get("confidence")
+        if isinstance(confidence, (int, float)):
+            confidences.append(float(confidence))
 
-    total = (
+    total = sum(counts[class_name] for class_name in STATE_CLASSES)
+    learning_posture_count = (
         counts["head_up"]
         + counts["head_down"]
-        + counts["turn_head"]
-        + counts["sleep"]
         + counts["writing"]
         + counts["raise_hand"]
     )
-    head_up = counts["head_up"]
-    head_down = counts["head_down"]
-    phone = counts["phone"]
-    risk_count = min(total, phone + counts["turn_head"] + counts["sleep"])
-
-    attention_rate = head_up / total * 100 if total else 0
-    risk_rate = risk_count / total * 100 if total else 0
+    posture_alert_count = counts["turn_head"] + counts["sleep"]
+    head_up_rate = _percentage(counts["head_up"], total)
+    learning_posture_rate = _percentage(learning_posture_count, total)
+    posture_alert_rate = _percentage(posture_alert_count, total)
 
     return {
         "total": total,
-        "head_up": head_up,
-        "head_down": head_down,
-        "turn_head": counts["turn_head"],
-        "phone": phone,
-        "sleep": counts["sleep"],
-        "writing": counts["writing"],
-        "raise_hand": counts["raise_hand"],
-        "attention_rate": attention_rate,
-        "risk_rate": risk_rate,
+        **counts,
+        "unknown": unknown,
+        "learning_posture_count": learning_posture_count,
+        "posture_alert_count": posture_alert_count,
+        "head_up_rate": head_up_rate,
+        "attention_rate": head_up_rate,  # Backwards-compatible field name.
+        "learning_posture_rate": learning_posture_rate,
+        "posture_alert_rate": posture_alert_rate,
+        "risk_rate": posture_alert_rate,  # Backwards-compatible field name.
+        "average_confidence": (
+            sum(confidences) / len(confidences) if confidences else 0.0
+        ),
     }
 
 
-def build_classroom_report(stats):
-    total = stats["total"]
+def build_classroom_report(stats: Mapping) -> str:
+    """Build a cautious, evidence-aligned classroom posture summary."""
+
+    total = int(stats["total"])
     if total == 0:
-        return "当前画面中未检测到有效学生状态，建议更换清晰的课堂图片后重新检测。"
+        return "当前画面中未检测到有效学生姿态。请检查拍摄角度、清晰度和检测阈值后重试。"
 
-    attention_rate = stats["attention_rate"]
-    risk_rate = stats["risk_rate"]
+    head_up_rate = float(stats["head_up_rate"])
+    alert_rate = float(stats["posture_alert_rate"])
+    phone_text = (
+        f"另检测到 {stats['phone']} 个手机目标；手机尚未与具体学生关联，因此不并入姿态预警率。"
+        if stats["phone"]
+        else "当前画面未检测到手机目标。"
+    )
 
-    if attention_rate >= 75:
-        level = "较高"
-        suggestion = "课堂整体专注度较好，可以继续保持当前授课节奏，并适当加入提问互动。"
-    elif attention_rate >= 50:
-        level = "中等"
-        suggestion = "课堂专注度处于中等水平，建议教师增加互动、案例讲解或随堂练习。"
+    if head_up_rate >= 75:
+        observation = "当前画面的抬头姿态占比较高"
+        suggestion = "可保持授课节奏，并通过提问或随堂反馈确认实际学习效果。"
+    elif head_up_rate >= 50:
+        observation = "当前画面的抬头姿态占比处于中等区间"
+        suggestion = "可结合互动、板书和任务阶段判断低头读写是否属于正常学习活动。"
     else:
-        level = "较低"
-        suggestion = "课堂抬头率偏低，建议调整讲授节奏，增加课堂参与环节，并关注转头或使用手机的学生。"
+        observation = "当前画面的抬头姿态占比较低"
+        suggestion = "建议结合连续视频趋势观察，不宜仅凭单帧结果判断学生是否专注。"
 
     return (
-        f"根据检测结果，当前画面共识别到 {total} 名学生状态，其中 "
-        f"{stats['head_up']} 人处于抬头听课状态，{stats['head_down']} 人处于低头学习状态，"
-        f"{stats['turn_head']} 人处于转头状态，检测到 {stats['phone']} 个手机目标。"
-        f"课堂抬头率为 {attention_rate:.1f}%，"
-        f"异常状态比例为 {risk_rate:.1f}%，整体专注度{level}。{suggestion}"
+        f"本帧识别到 {total} 个学生姿态：抬头 {stats['head_up']}、"
+        f"低头读写 {stats['head_down']}、转头 {stats['turn_head']}、"
+        f"睡觉 {stats['sleep']}。可观测抬头姿态比例为 {head_up_rate:.1f}%，"
+        f"姿态预警比例为 {alert_rate:.1f}%。{phone_text}{observation}，{suggestion}"
+        "以上仅为单帧可见姿态描述，不宜仅凭单帧结果评价专注度。"
     )

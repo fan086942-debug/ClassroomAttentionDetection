@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-07-12T18:13:16+08:00",
+  "generated_at": "2026-07-13T12:55:29+08:00",
   "project_root": "E:\\创新综合实训\\课堂抬头率检测系统",
   "platform": "Windows-11-10.0.26200-SP0",
   "python": "3.12.13",
   "confidence": 0.25,
-  "device": "0",
+  "device": "cpu",
   "checks": [
     {
       "name": "关键文件完整性",
@@ -12,9 +12,9 @@
       "detail": "模型、手机权重和默认样例均存在"
     },
     {
-      "name": "统计公式与手机独立计数",
+      "name": "统计公式与手机独立展示",
       "passed": true,
-      "detail": "总人数=5，抬头率=60.0%，异常比例=40.0%，手机不进入总人数"
+      "detail": "总人数=5，抬头姿态比例=60.0%，姿态预警比例=20.0%，手机不进入总人数或姿态预警"
     },
     {
       "name": "训练数据统计",
@@ -24,7 +24,7 @@
     {
       "name": "默认样例真实推理基线",
       "passed": true,
-      "detail": "总人数=19，抬头=13，低头=2，转头=4，手机=0，抬头率=68.4%，异常比例=21.1%"
+      "detail": "总人数=19，抬头=13，低头=2，转头=4，手机=0，抬头姿态比例=68.4%，姿态预警比例=21.1%"
     },
     {
       "name": "跨类别 NMS 去重",
@@ -34,7 +34,7 @@
     {
       "name": "手机检测分支可执行",
       "passed": true,
-      "detail": "默认样例检测到 0 个手机目标；手机分支耗时 351.4 ms"
+      "detail": "默认样例检测到 0 个手机目标；手机分支耗时 111.9 ms"
     }
   ],
   "synthetic_stats": {
@@ -42,12 +42,19 @@
     "head_up": 3,
     "head_down": 1,
     "turn_head": 1,
-    "phone": 1,
     "sleep": 0,
     "writing": 0,
     "raise_hand": 0,
+    "phone": 1,
+    "unknown": 0,
+    "learning_posture_count": 4,
+    "posture_alert_count": 1,
+    "head_up_rate": 60.0,
     "attention_rate": 60.0,
-    "risk_rate": 40.0
+    "learning_posture_rate": 80.0,
+    "posture_alert_rate": 20.0,
+    "risk_rate": 20.0,
+    "average_confidence": 0.0
   },
   "dataset_stats": {
     "image_counts": {
@@ -78,19 +85,26 @@
       "head_up": 13,
       "head_down": 2,
       "turn_head": 4,
-      "phone": 0,
       "sleep": 0,
       "writing": 0,
       "raise_hand": 0,
+      "phone": 0,
+      "unknown": 0,
+      "learning_posture_count": 15,
+      "posture_alert_count": 4,
+      "head_up_rate": 68.42105263157895,
       "attention_rate": 68.42105263157895,
-      "risk_rate": 21.052631578947366
+      "learning_posture_rate": 78.94736842105263,
+      "posture_alert_rate": 21.052631578947366,
+      "risk_rate": 21.052631578947366,
+      "average_confidence": 0.5028498110018278
     },
     "agnostic_nms_box_count": 19,
     "class_aware_nms_box_count": 21,
     "timing_ms": {
-      "classroom_agnostic_nms": 8744.1,
-      "classroom_class_aware_nms": 91.75,
-      "phone": 351.41
+      "classroom_agnostic_nms": 1386.86,
+      "classroom_class_aware_nms": 73.29,
+      "phone": 111.93
     }
   },
   "all_passed": true

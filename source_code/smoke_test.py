@@ -207,13 +207,13 @@ def main() -> int:
         and synthetic_stats["head_up"] == 3
         and synthetic_stats["phone"] == 1
         and abs(synthetic_stats["attention_rate"] - 60.0) < 1e-9
-        and abs(synthetic_stats["risk_rate"] - 40.0) < 1e-9
+        and abs(synthetic_stats["posture_alert_rate"] - 20.0) < 1e-9
     )
     record_check(
         checks,
-        "统计公式与手机独立计数",
+        "统计公式与手机独立展示",
         synthetic_passed,
-        "总人数=5，抬头率=60.0%，异常比例=40.0%，手机不进入总人数",
+        "总人数=5，抬头姿态比例=60.0%，姿态预警比例=20.0%，手机不进入总人数或姿态预警",
     )
     report["synthetic_stats"] = synthetic_stats
 
@@ -291,7 +291,7 @@ def main() -> int:
         (
             f"总人数={stats['total']}，抬头={stats['head_up']}，低头={stats['head_down']}，"
             f"转头={stats['turn_head']}，手机={stats['phone']}，"
-            f"抬头率={stats['attention_rate']:.1f}%，异常比例={stats['risk_rate']:.1f}%"
+            f"抬头姿态比例={stats['head_up_rate']:.1f}%，姿态预警比例={stats['posture_alert_rate']:.1f}%"
         ),
     )
 

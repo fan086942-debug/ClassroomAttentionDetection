@@ -1,0 +1,136 @@
+{
+  "dataset": "E:\\创新综合实训\\课堂抬头率检测系统\\data\\dataset",
+  "hash": {
+    "algorithm": "dHash",
+    "bits": 256,
+    "warning_threshold": 5
+  },
+  "images": {
+    "train": 329,
+    "val": 37
+  },
+  "labels": {
+    "train": {
+      "files": 329,
+      "class_counts": {
+        "0": 4045,
+        "1": 1440,
+        "2": 915
+      },
+      "invalid_rows": []
+    },
+    "val": {
+      "files": 37,
+      "class_counts": {
+        "0": 435,
+        "1": 160,
+        "2": 96
+      },
+      "invalid_rows": []
+    }
+  },
+  "near_duplicate_pair_count": 25,
+  "nearest_pairs": [
+    {
+      "distance": 2,
+      "train": "0140.jpg",
+      "val": "0201.jpg"
+    },
+    {
+      "distance": 2,
+      "train": "0375.jpg",
+      "val": "0160.jpg"
+    },
+    {
+      "distance": 3,
+      "train": "0123.jpg",
+      "val": "0201.jpg"
+    },
+    {
+      "distance": 3,
+      "train": "0286.jpg",
+      "val": "018.jpg"
+    },
+    {
+      "distance": 3,
+      "train": "0318.jpg",
+      "val": "0201.jpg"
+    },
+    {
+      "distance": 3,
+      "train": "0333.jpg",
+      "val": "0417.jpg"
+    },
+    {
+      "distance": 3,
+      "train": "0333.jpg",
+      "val": "0452.jpg"
+    },
+    {
+      "distance": 4,
+      "train": "0100.jpg",
+      "val": "029.jpg"
+    },
+    {
+      "distance": 4,
+      "train": "0122.jpg",
+      "val": "029.jpg"
+    },
+    {
+      "distance": 4,
+      "train": "0329.jpg",
+      "val": "018.jpg"
+    },
+    {
+      "distance": 4,
+      "train": "0386.jpg",
+      "val": "018.jpg"
+    },
+    {
+      "distance": 4,
+      "train": "0387.jpg",
+      "val": "0201.jpg"
+    },
+    {
+      "distance": 4,
+      "train": "0406.jpg",
+      "val": "0160.jpg"
+    },
+    {
+      "distance": 4,
+      "train": "044.jpg",
+      "val": "0452.jpg"
+    },
+    {
+      "distance": 5,
+      "train": "0114.jpg",
+      "val": "0239.jpg"
+    },
+    {
+      "distance": 5,
+      "train": "0230.jpg",
+      "val": "0201.jpg"
+    },
+    {
+      "distance": 5,
+      "train": "0258.jpg",
+      "val": "0160.jpg"
+    },
+    {
+      "distance": 5,
+      "train": "0291.jpg",
+      "val": "0460.jpg"
+    },
+    {
+      "distance": 5,
+      "train": "0298.jpg",
+      "val": "0201.jpg"
+    },
+    {
+      "distance": 5,
+      "train": "033.jpg",
+      "val": "018.jpg"
+    }
+  ],
+  "recommendation": "Near-duplicate cross-split scenes detected. Group images by classroom/camera/sequence before retraining and keep an independent scene-level test set."
+}
